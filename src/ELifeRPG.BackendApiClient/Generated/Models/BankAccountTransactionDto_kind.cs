@@ -24,5 +24,9 @@ namespace ELifeRPG.BackendApiClient.Models
         #pragma warning disable CS1591
         TransferredIn,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Closed")]
+        #pragma warning disable CS1591
+        Closed,
+        #pragma warning restore CS1591
     }
 }

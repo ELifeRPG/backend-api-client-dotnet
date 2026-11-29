@@ -28,6 +28,8 @@ namespace ELifeRPG.BackendApiClient.Models
         public Guid? BankId { get; set; }
         /// <summary>The characterId property</summary>
         public Guid? CharacterId { get; set; }
+        /// <summary>The closed property</summary>
+        public bool? Closed { get; set; }
         /// <summary>The companyId property</summary>
         public Guid? CompanyId { get; set; }
         /// <summary>The companyName property</summary>
@@ -93,6 +95,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "bankAccountId", n => { BankAccountId = n.GetGuidValue(); } },
                 { "bankId", n => { BankId = n.GetGuidValue(); } },
                 { "characterId", n => { CharacterId = n.GetGuidValue(); } },
+                { "closed", n => { Closed = n.GetBoolValue(); } },
                 { "companyId", n => { CompanyId = n.GetGuidValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
@@ -112,6 +115,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteGuidValue("bankAccountId", BankAccountId);
             writer.WriteGuidValue("bankId", BankId);
             writer.WriteGuidValue("characterId", CharacterId);
+            writer.WriteBoolValue("closed", Closed);
             writer.WriteGuidValue("companyId", CompanyId);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteStringValue("number", Number);
