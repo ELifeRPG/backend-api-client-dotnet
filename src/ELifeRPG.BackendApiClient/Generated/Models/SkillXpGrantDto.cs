@@ -33,13 +33,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public UntypedNode NewTotalXp { get; set; }
 #endif
         /// <summary>The skill property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Skill { get; set; }
-#nullable restore
-#else
-        public string Skill { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SkillXpGrantDto_skill? Skill { get; set; }
         /// <summary>The xpGained property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,7 +70,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "didLevelUp", n => { DidLevelUp = n.GetBoolValue(); } },
                 { "newLevel", n => { NewLevel = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "newTotalXp", n => { NewTotalXp = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "skill", n => { Skill = n.GetStringValue(); } },
+                { "skill", n => { Skill = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillXpGrantDto_skill>(); } },
                 { "xpGained", n => { XpGained = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
@@ -90,7 +84,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteBoolValue("didLevelUp", DidLevelUp);
             writer.WriteObjectValue<UntypedNode>("newLevel", NewLevel);
             writer.WriteObjectValue<UntypedNode>("newTotalXp", NewTotalXp);
-            writer.WriteStringValue("skill", Skill);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillXpGrantDto_skill>("skill", Skill);
             writer.WriteObjectValue<UntypedNode>("xpGained", XpGained);
             writer.WriteAdditionalData(AdditionalData);
         }

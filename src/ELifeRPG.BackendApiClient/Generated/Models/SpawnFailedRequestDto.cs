@@ -15,13 +15,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The reason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Reason { get; set; }
-#nullable restore
-#else
-        public string Reason { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SpawnFailedRequestDto_reason? Reason { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.SpawnFailedRequestDto"/> and sets the default values.
         /// </summary>
@@ -47,7 +41,7 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "reason", n => { Reason = n.GetStringValue(); } },
+                { "reason", n => { Reason = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SpawnFailedRequestDto_reason>(); } },
             };
         }
         /// <summary>
@@ -57,7 +51,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("reason", Reason);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SpawnFailedRequestDto_reason>("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

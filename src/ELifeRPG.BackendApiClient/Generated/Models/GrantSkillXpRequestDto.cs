@@ -23,13 +23,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public UntypedNode Amount { get; set; }
 #endif
         /// <summary>The skill property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Skill { get; set; }
-#nullable restore
-#else
-        public string Skill { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.GrantSkillXpRequestDto_skill? Skill { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.GrantSkillXpRequestDto"/> and sets the default values.
         /// </summary>
@@ -56,7 +50,7 @@ namespace ELifeRPG.BackendApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "skill", n => { Skill = n.GetStringValue(); } },
+                { "skill", n => { Skill = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.GrantSkillXpRequestDto_skill>(); } },
             };
         }
         /// <summary>
@@ -67,7 +61,7 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("amount", Amount);
-            writer.WriteStringValue("skill", Skill);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.GrantSkillXpRequestDto_skill>("skill", Skill);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

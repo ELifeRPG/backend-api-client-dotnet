@@ -27,13 +27,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public string Number { get; set; }
 #endif
         /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.BankAccountLookupDto_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.BankAccountLookupDto"/> and sets the default values.
         /// </summary>
@@ -62,7 +56,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "bankAccountId", n => { BankAccountId = n.GetGuidValue(); } },
                 { "bankId", n => { BankId = n.GetGuidValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountLookupDto_type>(); } },
             };
         }
         /// <summary>
@@ -75,7 +69,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteGuidValue("bankAccountId", BankAccountId);
             writer.WriteGuidValue("bankId", BankId);
             writer.WriteStringValue("number", Number);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountLookupDto_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -61,21 +61,9 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The lastSpawnFailureAt property</summary>
         public DateTimeOffset? LastSpawnFailureAt { get; set; }
         /// <summary>The lastSpawnFailureReason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastSpawnFailureReason { get; set; }
-#nullable restore
-#else
-        public string LastSpawnFailureReason { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_lastSpawnFailureReason? LastSpawnFailureReason { get; set; }
         /// <summary>The origin property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Origin { get; set; }
-#nullable restore
-#else
-        public string Origin { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_origin? Origin { get; set; }
         /// <summary>The originRefId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,8 +143,8 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "instanceId", n => { InstanceId = n.GetGuidValue(); } },
                 { "itemId", n => { ItemId = n.GetGuidValue(); } },
                 { "lastSpawnFailureAt", n => { LastSpawnFailureAt = n.GetDateTimeOffsetValue(); } },
-                { "lastSpawnFailureReason", n => { LastSpawnFailureReason = n.GetStringValue(); } },
-                { "origin", n => { Origin = n.GetStringValue(); } },
+                { "lastSpawnFailureReason", n => { LastSpawnFailureReason = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_lastSpawnFailureReason>(); } },
+                { "origin", n => { Origin = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_origin>(); } },
                 { "originRefId", n => { OriginRefId = n.GetStringValue(); } },
                 { "originRefModule", n => { OriginRefModule = n.GetStringValue(); } },
                 { "parent", n => { Parent = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.ItemParentDto>(global::ELifeRPG.BackendApiClient.Models.ItemParentDto.CreateFromDiscriminatorValue); } },
@@ -182,8 +170,8 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteGuidValue("instanceId", InstanceId);
             writer.WriteGuidValue("itemId", ItemId);
             writer.WriteDateTimeOffsetValue("lastSpawnFailureAt", LastSpawnFailureAt);
-            writer.WriteStringValue("lastSpawnFailureReason", LastSpawnFailureReason);
-            writer.WriteStringValue("origin", Origin);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_lastSpawnFailureReason>("lastSpawnFailureReason", LastSpawnFailureReason);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.ItemInstanceDto_origin>("origin", Origin);
             writer.WriteStringValue("originRefId", OriginRefId);
             writer.WriteStringValue("originRefModule", OriginRefModule);
             writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.ItemParentDto>("parent", Parent);

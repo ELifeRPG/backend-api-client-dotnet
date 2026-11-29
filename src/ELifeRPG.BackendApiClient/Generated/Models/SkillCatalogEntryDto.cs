@@ -15,13 +15,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The category property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Category { get; set; }
-#nullable restore
-#else
-        public string Category { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_category? Category { get; set; }
         /// <summary>The displayName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,13 +25,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public string DisplayName { get; set; }
 #endif
         /// <summary>The skill property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Skill { get; set; }
-#nullable restore
-#else
-        public string Skill { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_skill? Skill { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto"/> and sets the default values.
         /// </summary>
@@ -63,9 +51,9 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "category", n => { Category = n.GetStringValue(); } },
+                { "category", n => { Category = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_category>(); } },
                 { "displayName", n => { DisplayName = n.GetStringValue(); } },
-                { "skill", n => { Skill = n.GetStringValue(); } },
+                { "skill", n => { Skill = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_skill>(); } },
             };
         }
         /// <summary>
@@ -75,9 +63,9 @@ namespace ELifeRPG.BackendApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("category", Category);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_category>("category", Category);
             writer.WriteStringValue("displayName", DisplayName);
-            writer.WriteStringValue("skill", Skill);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SkillCatalogEntryDto_skill>("skill", Skill);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

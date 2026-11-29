@@ -33,13 +33,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The id property</summary>
         public Guid? Id { get; set; }
         /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.AccountDto_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.AccountDto"/> and sets the default values.
         /// </summary>
@@ -68,7 +62,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "discordUsername", n => { DiscordUsername = n.GetStringValue(); } },
                 { "gameAccounts", n => { GameAccounts = n.GetCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.GameAccountDto>(global::ELifeRPG.BackendApiClient.Models.GameAccountDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.AccountDto_status>(); } },
             };
         }
         /// <summary>
@@ -81,7 +75,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteStringValue("discordUsername", DiscordUsername);
             writer.WriteCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.GameAccountDto>("gameAccounts", GameAccounts);
             writer.WriteGuidValue("id", Id);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.AccountDto_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

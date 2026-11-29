@@ -17,13 +17,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The instanceId property</summary>
         public Guid? InstanceId { get; set; }
         /// <summary>The reason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Reason { get; set; }
-#nullable restore
-#else
-        public string Reason { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SnapshotRejectionDto_reason? Reason { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.SnapshotRejectionDto"/> and sets the default values.
         /// </summary>
@@ -50,7 +44,7 @@ namespace ELifeRPG.BackendApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "instanceId", n => { InstanceId = n.GetGuidValue(); } },
-                { "reason", n => { Reason = n.GetStringValue(); } },
+                { "reason", n => { Reason = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SnapshotRejectionDto_reason>(); } },
             };
         }
         /// <summary>
@@ -61,7 +55,7 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("instanceId", InstanceId);
-            writer.WriteStringValue("reason", Reason);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SnapshotRejectionDto_reason>("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

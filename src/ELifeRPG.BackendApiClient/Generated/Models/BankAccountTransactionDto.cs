@@ -45,13 +45,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The gameServerId property</summary>
         public Guid? GameServerId { get; set; }
         /// <summary>The kind property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Kind { get; set; }
-#nullable restore
-#else
-        public string Kind { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.BankAccountTransactionDto_kind? Kind { get; set; }
         /// <summary>The occurredAt property</summary>
         public DateTimeOffset? OccurredAt { get; set; }
         /// <summary>The source property</summary>
@@ -95,7 +89,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "counterpartyNumber", n => { CounterpartyNumber = n.GetStringValue(); } },
                 { "fee", n => { Fee = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "gameServerId", n => { GameServerId = n.GetGuidValue(); } },
-                { "kind", n => { Kind = n.GetStringValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountTransactionDto_kind>(); } },
                 { "occurredAt", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "transactionId", n => { TransactionId = n.GetGuidValue(); } },
@@ -114,7 +108,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteStringValue("counterpartyNumber", CounterpartyNumber);
             writer.WriteObjectValue<UntypedNode>("fee", Fee);
             writer.WriteGuidValue("gameServerId", GameServerId);
-            writer.WriteStringValue("kind", Kind);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountTransactionDto_kind>("kind", Kind);
             writer.WriteDateTimeOffsetValue("occurredAt", OccurredAt);
             writer.WriteStringValue("source", Source);
             writer.WriteGuidValue("transactionId", TransactionId);

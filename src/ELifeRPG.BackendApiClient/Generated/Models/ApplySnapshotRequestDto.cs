@@ -25,13 +25,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public List<global::ELifeRPG.BackendApiClient.Models.SnapshotDeleteRequestDto> Deletes { get; set; }
 #endif
         /// <summary>The mode property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Mode { get; set; }
-#nullable restore
-#else
-        public string Mode { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.ApplySnapshotRequestDto_mode? Mode { get; set; }
         /// <summary>The scope property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,7 +77,7 @@ namespace ELifeRPG.BackendApiClient.Models
             {
                 { "batchId", n => { BatchId = n.GetGuidValue(); } },
                 { "deletes", n => { Deletes = n.GetCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.SnapshotDeleteRequestDto>(global::ELifeRPG.BackendApiClient.Models.SnapshotDeleteRequestDto.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "mode", n => { Mode = n.GetStringValue(); } },
+                { "mode", n => { Mode = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.ApplySnapshotRequestDto_mode>(); } },
                 { "scope", n => { Scope = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.SnapshotScopeRequestDto>(global::ELifeRPG.BackendApiClient.Models.SnapshotScopeRequestDto.CreateFromDiscriminatorValue); } },
                 { "sequence", n => { Sequence = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "upserts", n => { Upserts = n.GetCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.SnapshotUpsertRequestDto>(global::ELifeRPG.BackendApiClient.Models.SnapshotUpsertRequestDto.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -98,7 +92,7 @@ namespace ELifeRPG.BackendApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("batchId", BatchId);
             writer.WriteCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.SnapshotDeleteRequestDto>("deletes", Deletes);
-            writer.WriteStringValue("mode", Mode);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.ApplySnapshotRequestDto_mode>("mode", Mode);
             writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.SnapshotScopeRequestDto>("scope", Scope);
             writer.WriteObjectValue<UntypedNode>("sequence", Sequence);
             writer.WriteCollectionOfObjectValues<global::ELifeRPG.BackendApiClient.Models.SnapshotUpsertRequestDto>("upserts", Upserts);

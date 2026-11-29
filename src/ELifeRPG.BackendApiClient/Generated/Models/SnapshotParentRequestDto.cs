@@ -19,13 +19,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The containerInstanceId property</summary>
         public Guid? ContainerInstanceId { get; set; }
         /// <summary>The kind property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Kind { get; set; }
-#nullable restore
-#else
-        public string Kind { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.SnapshotParentRequestDto_kind? Kind { get; set; }
         /// <summary>The slot property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -69,7 +63,7 @@ namespace ELifeRPG.BackendApiClient.Models
             {
                 { "characterId", n => { CharacterId = n.GetGuidValue(); } },
                 { "containerInstanceId", n => { ContainerInstanceId = n.GetGuidValue(); } },
-                { "kind", n => { Kind = n.GetStringValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.SnapshotParentRequestDto_kind>(); } },
                 { "slot", n => { Slot = n.GetStringValue(); } },
                 { "transform", n => { Transform = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.WorldTransformDto>(global::ELifeRPG.BackendApiClient.Models.WorldTransformDto.CreateFromDiscriminatorValue); } },
             };
@@ -83,7 +77,7 @@ namespace ELifeRPG.BackendApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("characterId", CharacterId);
             writer.WriteGuidValue("containerInstanceId", ContainerInstanceId);
-            writer.WriteStringValue("kind", Kind);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.SnapshotParentRequestDto_kind>("kind", Kind);
             writer.WriteStringValue("slot", Slot);
             writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.WorldTransformDto>("transform", Transform);
             writer.WriteAdditionalData(AdditionalData);

@@ -25,13 +25,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public string ApplicationText { get; set; }
 #endif
         /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.WhitelistApplicationDto_status? Status { get; set; }
         /// <summary>The whitelistApplicationId property</summary>
         public Guid? WhitelistApplicationId { get; set; }
         /// <summary>
@@ -61,7 +55,7 @@ namespace ELifeRPG.BackendApiClient.Models
             {
                 { "accountId", n => { AccountId = n.GetGuidValue(); } },
                 { "applicationText", n => { ApplicationText = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.WhitelistApplicationDto_status>(); } },
                 { "whitelistApplicationId", n => { WhitelistApplicationId = n.GetGuidValue(); } },
             };
         }
@@ -74,7 +68,7 @@ namespace ELifeRPG.BackendApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("accountId", AccountId);
             writer.WriteStringValue("applicationText", ApplicationText);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.WhitelistApplicationDto_status>("status", Status);
             writer.WriteGuidValue("whitelistApplicationId", WhitelistApplicationId);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -63,13 +63,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public UntypedNode TransactionFeeMultiplier { get; set; }
 #endif
         /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.BankAccountDto_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.BankAccountDto"/> and sets the default values.
         /// </summary>
@@ -104,7 +98,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "transactionFeeBase", n => { TransactionFeeBase = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "transactionFeeMultiplier", n => { TransactionFeeMultiplier = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountDto_type>(); } },
             };
         }
         /// <summary>
@@ -123,7 +117,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteStringValue("number", Number);
             writer.WriteObjectValue<UntypedNode>("transactionFeeBase", TransactionFeeBase);
             writer.WriteObjectValue<UntypedNode>("transactionFeeMultiplier", TransactionFeeMultiplier);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.BankAccountDto_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

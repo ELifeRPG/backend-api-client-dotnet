@@ -27,13 +27,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The ownerCompanyId property</summary>
         public Guid? OwnerCompanyId { get; set; }
         /// <summary>The ownerType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OwnerType { get; set; }
-#nullable restore
-#else
-        public string OwnerType { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.ShopDto_ownerType? OwnerType { get; set; }
         /// <summary>The payoutBankAccountId property</summary>
         public Guid? PayoutBankAccountId { get; set; }
         /// <summary>The serverId property</summary>
@@ -68,7 +62,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "displayName", n => { DisplayName = n.GetStringValue(); } },
                 { "ownerCharacterId", n => { OwnerCharacterId = n.GetGuidValue(); } },
                 { "ownerCompanyId", n => { OwnerCompanyId = n.GetGuidValue(); } },
-                { "ownerType", n => { OwnerType = n.GetStringValue(); } },
+                { "ownerType", n => { OwnerType = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.ShopDto_ownerType>(); } },
                 { "payoutBankAccountId", n => { PayoutBankAccountId = n.GetGuidValue(); } },
                 { "serverId", n => { ServerId = n.GetGuidValue(); } },
                 { "shopId", n => { ShopId = n.GetGuidValue(); } },
@@ -84,7 +78,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteStringValue("displayName", DisplayName);
             writer.WriteGuidValue("ownerCharacterId", OwnerCharacterId);
             writer.WriteGuidValue("ownerCompanyId", OwnerCompanyId);
-            writer.WriteStringValue("ownerType", OwnerType);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.ShopDto_ownerType>("ownerType", OwnerType);
             writer.WriteGuidValue("payoutBankAccountId", PayoutBankAccountId);
             writer.WriteGuidValue("serverId", ServerId);
             writer.WriteGuidValue("shopId", ShopId);

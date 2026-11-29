@@ -27,13 +27,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public string Message { get; set; }
 #endif
         /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.CompanyApplicationDto_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.CompanyApplicationDto"/> and sets the default values.
         /// </summary>
@@ -62,7 +56,7 @@ namespace ELifeRPG.BackendApiClient.Models
                 { "applicationId", n => { ApplicationId = n.GetGuidValue(); } },
                 { "characterId", n => { CharacterId = n.GetGuidValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.CompanyApplicationDto_status>(); } },
             };
         }
         /// <summary>
@@ -75,7 +69,7 @@ namespace ELifeRPG.BackendApiClient.Models
             writer.WriteGuidValue("applicationId", ApplicationId);
             writer.WriteGuidValue("characterId", CharacterId);
             writer.WriteStringValue("message", Message);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.CompanyApplicationDto_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

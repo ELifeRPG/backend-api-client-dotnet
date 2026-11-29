@@ -23,13 +23,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public string DisplayName { get; set; }
 #endif
         /// <summary>The persistence property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Persistence { get; set; }
-#nullable restore
-#else
-        public string Persistence { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.BulkImportItemDto_persistence? Persistence { get; set; }
         /// <summary>The prefabClassName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,7 +58,7 @@ namespace ELifeRPG.BackendApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "displayName", n => { DisplayName = n.GetStringValue(); } },
-                { "persistence", n => { Persistence = n.GetStringValue(); } },
+                { "persistence", n => { Persistence = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.BulkImportItemDto_persistence>(); } },
                 { "prefabClassName", n => { PrefabClassName = n.GetStringValue(); } },
             };
         }
@@ -76,7 +70,7 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("displayName", DisplayName);
-            writer.WriteStringValue("persistence", Persistence);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.BulkImportItemDto_persistence>("persistence", Persistence);
             writer.WriteStringValue("prefabClassName", PrefabClassName);
             writer.WriteAdditionalData(AdditionalData);
         }

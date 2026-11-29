@@ -15,13 +15,7 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The category property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Category { get; set; }
-#nullable restore
-#else
-        public string Category { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_category? Category { get; set; }
         /// <summary>The level property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,13 +25,7 @@ namespace ELifeRPG.BackendApiClient.Models
         public UntypedNode Level { get; set; }
 #endif
         /// <summary>The skill property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Skill { get; set; }
-#nullable restore
-#else
-        public string Skill { get; set; }
-#endif
+        public global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_skill? Skill { get; set; }
         /// <summary>The totalXp property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -79,9 +67,9 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "category", n => { Category = n.GetStringValue(); } },
+                { "category", n => { Category = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_category>(); } },
                 { "level", n => { Level = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "skill", n => { Skill = n.GetStringValue(); } },
+                { "skill", n => { Skill = n.GetEnumValue<global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_skill>(); } },
                 { "totalXp", n => { TotalXp = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "xpForNextLevel", n => { XpForNextLevel = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
@@ -93,9 +81,9 @@ namespace ELifeRPG.BackendApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("category", Category);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_category>("category", Category);
             writer.WriteObjectValue<UntypedNode>("level", Level);
-            writer.WriteStringValue("skill", Skill);
+            writer.WriteEnumValue<global::ELifeRPG.BackendApiClient.Models.CharacterSkillDto_skill>("skill", Skill);
             writer.WriteObjectValue<UntypedNode>("totalXp", TotalXp);
             writer.WriteObjectValue<UntypedNode>("xpForNextLevel", XpForNextLevel);
             writer.WriteAdditionalData(AdditionalData);
