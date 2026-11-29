@@ -60,12 +60,13 @@ namespace ELifeRPG.BackendApiClient.Api.Characters
         {
         }
         /// <summary>
-        /// Creates a new character for an account.
+        /// Creates a new character for an account. Name and appearance are set here and are immutable afterwards; an invalid name or appearance is a 400 problem document.
         /// </summary>
         /// <returns>A <see cref="global::ELifeRPG.BackendApiClient.Models.CharacterDto"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 400 status code</exception>
         /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 403 status code</exception>
         /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,13 +82,14 @@ namespace ELifeRPG.BackendApiClient.Api.Characters
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "403", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "404", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::ELifeRPG.BackendApiClient.Models.CharacterDto>(requestInfo, global::ELifeRPG.BackendApiClient.Models.CharacterDto.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new character for an account.
+        /// Creates a new character for an account. Name and appearance are set here and are immutable afterwards; an invalid name or appearance is a 400 problem document.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

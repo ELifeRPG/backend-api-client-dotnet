@@ -14,6 +14,14 @@ namespace ELifeRPG.BackendApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The appearance property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto? Appearance { get; set; }
+#nullable restore
+#else
+        public global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto Appearance { get; set; }
+#endif
         /// <summary>The characterId property</summary>
         public Guid? CharacterId { get; set; }
         /// <summary>The currentServerId property</summary>
@@ -21,10 +29,10 @@ namespace ELifeRPG.BackendApiClient.Models
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Name { get; set; }
+        public global::ELifeRPG.BackendApiClient.Models.CharacterNameDto? Name { get; set; }
 #nullable restore
 #else
-        public string Name { get; set; }
+        public global::ELifeRPG.BackendApiClient.Models.CharacterNameDto Name { get; set; }
 #endif
         /// <summary>The sessionActive property</summary>
         public bool? SessionActive { get; set; }
@@ -57,9 +65,10 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "appearance", n => { Appearance = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto>(global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto.CreateFromDiscriminatorValue); } },
                 { "characterId", n => { CharacterId = n.GetGuidValue(); } },
                 { "currentServerId", n => { CurrentServerId = n.GetGuidValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterNameDto>(global::ELifeRPG.BackendApiClient.Models.CharacterNameDto.CreateFromDiscriminatorValue); } },
                 { "sessionActive", n => { SessionActive = n.GetBoolValue(); } },
                 { "sessionEndedAt", n => { SessionEndedAt = n.GetDateTimeOffsetValue(); } },
                 { "sessionStartedAt", n => { SessionStartedAt = n.GetDateTimeOffsetValue(); } },
@@ -72,9 +81,10 @@ namespace ELifeRPG.BackendApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto>("appearance", Appearance);
             writer.WriteGuidValue("characterId", CharacterId);
             writer.WriteGuidValue("currentServerId", CurrentServerId);
-            writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterNameDto>("name", Name);
             writer.WriteBoolValue("sessionActive", SessionActive);
             writer.WriteDateTimeOffsetValue("sessionEndedAt", SessionEndedAt);
             writer.WriteDateTimeOffsetValue("sessionStartedAt", SessionStartedAt);

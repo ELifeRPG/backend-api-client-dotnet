@@ -16,13 +16,21 @@ namespace ELifeRPG.BackendApiClient.Models
         public Guid? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The appearance property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto? Appearance { get; set; }
+#nullable restore
+#else
+        public global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto Appearance { get; set; }
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Name { get; set; }
+        public global::ELifeRPG.BackendApiClient.Models.CharacterNameDto? Name { get; set; }
 #nullable restore
 #else
-        public string Name { get; set; }
+        public global::ELifeRPG.BackendApiClient.Models.CharacterNameDto Name { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Models.CreateCharacterRequestDto"/> and sets the default values.
@@ -50,7 +58,8 @@ namespace ELifeRPG.BackendApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accountId", n => { AccountId = n.GetGuidValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
+                { "appearance", n => { Appearance = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto>(global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto.CreateFromDiscriminatorValue); } },
+                { "name", n => { Name = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterNameDto>(global::ELifeRPG.BackendApiClient.Models.CharacterNameDto.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -61,7 +70,8 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("accountId", AccountId);
-            writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterAppearanceDto>("appearance", Appearance);
+            writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.CharacterNameDto>("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
