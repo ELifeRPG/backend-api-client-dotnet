@@ -8,6 +8,7 @@ using ELifeRPG.BackendApiClient.Api.Phones.Item.Power;
 using ELifeRPG.BackendApiClient.Api.Phones.Item.Preferences;
 using ELifeRPG.BackendApiClient.Api.Phones.Item.Restore;
 using ELifeRPG.BackendApiClient.Api.Phones.Item.Suspend;
+using ELifeRPG.BackendApiClient.Api.Phones.Item.Unlock;
 using ELifeRPG.BackendApiClient.Models;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
@@ -65,6 +66,11 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item
         {
             get => new global::ELifeRPG.BackendApiClient.Api.Phones.Item.Suspend.SuspendRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The unlock property</summary>
+        public global::ELifeRPG.BackendApiClient.Api.Phones.Item.Unlock.UnlockRequestBuilder Unlock
+        {
+            get => new global::ELifeRPG.BackendApiClient.Api.Phones.Item.Unlock.UnlockRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::ELifeRPG.BackendApiClient.Api.Phones.Item.WithPhoneItemRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -82,7 +88,7 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item
         {
         }
         /// <summary>
-        /// Gets a phone, including its number, status, blocklist and preferences. Never its PIN.
+        /// Gets a phone, including its number, status, blocklist and preferences, whether it has a PIN, and whether it has been set up. Never the PIN itself.
         /// </summary>
         /// <returns>A <see cref="global::ELifeRPG.BackendApiClient.Models.PhoneDto"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -105,7 +111,7 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item
             return await RequestAdapter.SendAsync<global::ELifeRPG.BackendApiClient.Models.PhoneDto>(requestInfo, global::ELifeRPG.BackendApiClient.Models.PhoneDto.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a phone, including its number, status, blocklist and preferences. Never its PIN.
+        /// Gets a phone, including its number, status, blocklist and preferences, whether it has a PIN, and whether it has been set up. Never the PIN itself.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

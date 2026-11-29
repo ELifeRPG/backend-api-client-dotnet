@@ -22,6 +22,8 @@ namespace ELifeRPG.BackendApiClient.Models
 #else
         public List<string> BlockedNumbers { get; set; }
 #endif
+        /// <summary>The hasPin property</summary>
+        public bool? HasPin { get; set; }
         /// <summary>The id property</summary>
         public Guid? Id { get; set; }
         /// <summary>The installedApps property</summary>
@@ -52,6 +54,8 @@ namespace ELifeRPG.BackendApiClient.Models
 #endif
         /// <summary>The registeredTo property</summary>
         public Guid? RegisteredTo { get; set; }
+        /// <summary>The setupCompleted property</summary>
+        public bool? SetupCompleted { get; set; }
         /// <summary>The status property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,12 +90,14 @@ namespace ELifeRPG.BackendApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "blockedNumbers", n => { BlockedNumbers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "hasPin", n => { HasPin = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "installedApps", n => { InstalledApps = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "isPoweredOn", n => { IsPoweredOn = n.GetBoolValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "preferences", n => { Preferences = n.GetObjectValue<global::ELifeRPG.BackendApiClient.Models.PhonePreferencesDto>(global::ELifeRPG.BackendApiClient.Models.PhonePreferencesDto.CreateFromDiscriminatorValue); } },
                 { "registeredTo", n => { RegisteredTo = n.GetGuidValue(); } },
+                { "setupCompleted", n => { SetupCompleted = n.GetBoolValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
             };
         }
@@ -103,12 +109,14 @@ namespace ELifeRPG.BackendApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("blockedNumbers", BlockedNumbers);
+            writer.WriteBoolValue("hasPin", HasPin);
             writer.WriteGuidValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("installedApps", InstalledApps);
             writer.WriteBoolValue("isPoweredOn", IsPoweredOn);
             writer.WriteStringValue("number", Number);
             writer.WriteObjectValue<global::ELifeRPG.BackendApiClient.Models.PhonePreferencesDto>("preferences", Preferences);
             writer.WriteGuidValue("registeredTo", RegisteredTo);
+            writer.WriteBoolValue("setupCompleted", SetupCompleted);
             writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

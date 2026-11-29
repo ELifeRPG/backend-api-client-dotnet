@@ -22,7 +22,7 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item.Pin
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PinRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/phones/{phoneId}/pin", pathParameters)
+        public PinRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/phones/{phoneId}/pin{?pin*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,38 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item.Pin
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PinRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/phones/{phoneId}/pin", rawUrl)
+        public PinRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/phones/{phoneId}/pin{?pin*}", rawUrl)
         {
         }
         /// <summary>
-        /// Sets a new PIN. Takes the owner, or the current PIN from whoever else is holding the phone.
+        /// Removes the PIN, leaving the phone open to whoever holds it, and marks it as set up. Same gate as changing the PIN. Idempotent.
+        /// </summary>
+        /// <returns>A <see cref="Stream"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 403 status code</exception>
+        /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 404 status code</exception>
+        /// <exception cref="global::ELifeRPG.BackendApiClient.Models.ProblemDetails">When receiving a 410 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<Stream?> DeleteAsync(Action<RequestConfiguration<global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder.PinRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<Stream> DeleteAsync(Action<RequestConfiguration<global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder.PinRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
+                { "404", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
+                { "410", global::ELifeRPG.BackendApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Sets a new PIN and marks the phone as set up. Takes the owner (no current PIN needed), or the current PIN from whoever else is holding the phone; anyone may set one on a phone with no PIN.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -65,7 +92,26 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item.Pin
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a new PIN. Takes the owner, or the current PIN from whoever else is holding the phone.
+        /// Removes the PIN, leaving the phone open to whoever holds it, and marks it as set up. Same gate as changing the PIN. Idempotent.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder.PinRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder.PinRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/api/phones/{phoneId}/pin?characterId={characterId}{&pin*}", PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/problem+json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Sets a new PIN and marks the phone as set up. Takes the owner (no current PIN needed), or the current PIN from whoever else is holding the phone; anyone may set one on a phone with no PIN.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -94,6 +140,32 @@ namespace ELifeRPG.BackendApiClient.Api.Phones.Item.Pin
         public global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder WithUrl(string rawUrl)
         {
             return new global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Removes the PIN, leaving the phone open to whoever holds it, and marks it as set up. Same gate as changing the PIN. Idempotent.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PinRequestBuilderDeleteQueryParameters 
+        {
+            [QueryParameter("characterId")]
+            public Guid? CharacterId { get; set; }
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("pin")]
+            public string? Pin { get; set; }
+#nullable restore
+#else
+            [QueryParameter("pin")]
+            public string Pin { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PinRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::ELifeRPG.BackendApiClient.Api.Phones.Item.Pin.PinRequestBuilder.PinRequestBuilderDeleteQueryParameters>
+        {
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
